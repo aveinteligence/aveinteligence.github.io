@@ -75,7 +75,7 @@ footer p{color:var(--soft)}
   .shape{max-width:400px}
 }
 @media(max-width:520px){
-  nav a:not(:last-child){display:none}
+  nav a[href^="#"]{display:none}
   .pair{grid-template-columns:minmax(0,1fr);gap:56px}
   .pair svg{width:240px}
 }
@@ -102,6 +102,7 @@ footer p{color:var(--soft)}
       <nav aria-label="Main">
         <a href="#from-scratch">From scratch</a>
         <a href="#models">Models</a>
+        <a href="chat.html">Chat</a>
         <a href="https://huggingface.co/aveai">Hugging Face</a>
       </nav>
     </div>

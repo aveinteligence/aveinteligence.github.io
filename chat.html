@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ave Chat</title>
+<meta name="claude:search" content="Chat page for Ave AI with a sidebar of chats, a centered message box and suggestion buttons. People can write, search, rename and delete chats, and switch between light and dark. No AI is connected, so messages get no reply. Neutral grey with soft blue, lavender, peach and green accents.">
+<meta name="description" content="Chat by Ave AI. No AI is connected yet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2217%2017%20186%20186%22%20role%3D%22img%22%20aria-label%3D%22Ave%20AI%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22t%22%3E%3Cstop%20offset%3D%22.273%22%20stop-color%3D%22%23a2ccf2%22/%3E%3Cstop%20offset%3D%22.355%22%20stop-color%3D%22%23a6caee%22/%3E%3Cstop%20offset%3D%22.395%22%20stop-color%3D%22%23aac9e9%22/%3E%3Cstop%20offset%3D%22.436%22%20stop-color%3D%22%23b0c7e3%22/%3E%3Cstop%20offset%3D%22.477%22%20stop-color%3D%22%23b8c4da%22/%3E%3Cstop%20offset%3D%22.518%22%20stop-color%3D%22%23c2c1cf%22/%3E%3Cstop%20offset%3D%22.564%22%20stop-color%3D%22%23ccbec5%22/%3E%3Cstop%20offset%3D%22.605%22%20stop-color%3D%22%23d4bbbc%22/%3E%3Cstop%20offset%3D%22.645%22%20stop-color%3D%22%23dab8b8%22/%3E%3Cstop%20offset%3D%22.705%22%20stop-color%3D%22%23e1b4b4%22/%3E%3Cstop%20offset%3D%22.850%22%20stop-color%3D%22%23e6b2b1%22/%3E%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22b%22%3E%3Cstop%20offset%3D%22.227%22%20stop-color%3D%22%23c9aff0%22/%3E%3Cstop%20offset%3D%22.355%22%20stop-color%3D%22%23c4b4e3%22/%3E%3Cstop%20offset%3D%22.395%22%20stop-color%3D%22%23c1b8da%22/%3E%3Cstop%20offset%3D%22.436%22%20stop-color%3D%22%23bdbccf%22/%3E%3Cstop%20offset%3D%22.477%22%20stop-color%3D%22%23b8c2c4%22/%3E%3Cstop%20offset%3D%22.518%22%20stop-color%3D%22%23b3c7ba%22/%3E%3Cstop%20offset%3D%22.564%22%20stop-color%3D%22%23b0cbb1%22/%3E%3Cstop%20offset%3D%22.605%22%20stop-color%3D%22%23adcfab%22/%3E%3Cstop%20offset%3D%22.645%22%20stop-color%3D%22%23abd1a6%22/%3E%3Cstop%20offset%3D%22.727%22%20stop-color%3D%22%23a9d3a2%22/%3E%3Cstop%20offset%3D%22.850%22%20stop-color%3D%22%23a9d4a0%22/%3E%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22v%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.182%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.268%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.04%22/%3E%3Cstop%20offset%3D%22.309%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.08%22/%3E%3Cstop%20offset%3D%22.350%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.15%22/%3E%3Cstop%20offset%3D%22.395%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.26%22/%3E%3Cstop%20offset%3D%22.436%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.38%22/%3E%3Cstop%20offset%3D%22.477%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.54%22/%3E%3Cstop%20offset%3D%22.518%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.69%22/%3E%3Cstop%20offset%3D%22.559%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.8%22/%3E%3Cstop%20offset%3D%22.600%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.9%22/%3E%3Cstop%20offset%3D%22.682%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%221%22/%3E%3C/linearGradient%3E%0A%20%20%20%20%3Cmask%20id%3D%22m%22%3E%3Cpath%20fill%3D%22url%28%23v%29%22%20d%3D%22M0%200h220v220H0z%22/%3E%3C/mask%3E%0A%20%20%20%20%3CclipPath%20id%3D%22c%22%3E%3Cpath%20clip-rule%3D%22evenodd%22%20d%3D%22M43.6%2026.4h75.4a19.6%2019.6%200%200%201%2019.6%2019.6v75.4a19.6%2019.6%200%200%201-19.6%2019.6h-75.4a19.6%2019.6%200%200%201-19.6-19.6v-75.4a19.6%2019.6%200%200%201%2019.6-19.6zM101.0%2078.4h75.4a19.6%2019.6%200%200%201%2019.6%2019.6v75.4a19.6%2019.6%200%200%201-19.6%2019.6h-75.4a19.6%2019.6%200%200%201-19.6-19.6v-75.4a19.6%2019.6%200%200%201%2019.6-19.6z%22/%3E%3C/clipPath%3E%0A%20%20%3C/defs%3E%0A%20%20%3Cg%20clip-path%3D%22url%28%23c%29%22%3E%3Cpath%20fill%3D%22url%28%23t%29%22%20d%3D%22M0%200h220v220H0z%22/%3E%3Cpath%20fill%3D%22url%28%23b%29%22%20mask%3D%22url%28%23m%29%22%20d%3D%22M0%200h220v220H0z%22/%3E%3C/g%3E%0A%3C/svg%3E%0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* The theme is set on <body> by the script (data-mode), so nothing outside the page can override it. */
+body{
+  color-scheme:light;
+  --blue:#a2ccf2; --peach:#e1b4ae; --lavender:#c9aff0; --green:#a9d4a0; --night:#22212b;
+  --bg:#fff; --side:#f9f9f9; --box:#fff; --ink:#1c1b20; --soft:#66646e; --line:#e5e4e8; --hover:#efeef1;
+  --on:#ebe2fa;      /* open chat: lavender */
+  --mine:#e2effb;    /* your message: blue */
+  --focus:#7a5bb0; --ring:#c9aff066; --glow:#c9aff040; --del:#b3372e;
+  --pastel:linear-gradient(120deg,var(--blue),var(--lavender) 38%,var(--peach) 70%,var(--green));
+}
+body[data-mode=dark]{
+  color-scheme:dark;
+  --bg:#212121; --side:#181818; --box:#2f2f2f; --ink:#ececec; --soft:#adabb3; --line:#3a3a3a; --hover:#2a2a2a;
+  --on:#393147; --mine:#2d3d4d; --focus:#c9aff0; --ring:#c9aff040; --glow:#0000004d; --del:#f0a199;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Familjen Grotesk","Avenir Next","Segoe UI",sans-serif;overflow:hidden}
+h1,h2,p,ul{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#draft:focus,#query:focus,#newName:focus,#log:focus{outline:0}
+.box:focus-within{box-shadow:0 0 0 3px var(--ring),0 6px 28px var(--glow)}
+[hidden]{display:none!important}
+.icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
+.icon:hover{background:var(--hover)}
+
+/* sidebar */
+#side{width:264px;flex:none;display:flex;flex-direction:column;background:var(--side);border-right:1px solid var(--line);padding:8px;transition:width .18s}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.head svg.logo{width:28px;height:28px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;border-radius:10px;text-align:left;text-decoration:none;white-space:nowrap;overflow:hidden}
+.row:hover{background:var(--hover)}
+#list{flex:1;overflow-y:auto;margin-top:18px;list-style:none}
+#list h2{font-size:14px;font-weight:500;color:var(--soft);padding:0 10px 6px}
+#chats{list-style:none}
+#chats li{position:relative;display:flex;align-items:center;border-radius:10px}
+#chats li:hover{background:var(--hover)}
+#chats li.on{background:var(--on)}
+#chats .open{flex:1;min-height:40px;padding:0 4px 0 10px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chats .more{width:36px;height:40px;display:grid;place-items:center;color:var(--soft);opacity:0;border-radius:10px}
+#chats li:hover .more,#chats li.on .more,#chats .more:focus-visible{opacity:1}
+#chats input{flex:1;height:36px;margin:2px;padding:0 8px;border:1px solid var(--lavender);border-radius:8px;background:var(--box);outline:0}
+.none{padding:4px 10px;color:var(--soft);font-size:15px}
+.foot{padding-top:8px;border-top:1px solid var(--line)}
+.mini #side{width:57px}
+.mini #side .row span,.mini #list,.mini .head a{display:none}
+.mini .foot{margin-top:auto}
+#scrim{display:none}
+
+/* main */
+main{flex:1;display:flex;flex-direction:column;position:relative}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px;min-height:56px}
+.pick{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;font-size:18px;font-weight:600}
+.pick:hover{background:var(--hover)}
+.pick svg{width:16px;height:16px;color:var(--soft)}
+#menuBtn{display:none}
+#theme{margin-left:auto}
+#log{flex:1;overflow-y:auto;overflow-wrap:anywhere}
+.col{width:min(768px,100% - 32px);margin-inline:auto}
+#log .col{padding-block:20px 32px;display:flex;flex-direction:column;gap:20px}
+.msg{align-self:flex-end;max-width:min(80%,560px);display:flex;flex-direction:column;align-items:flex-end}
+.msg .text{background:var(--mine);padding:10px 18px;border-radius:22px;white-space:pre-wrap}
+.msg button{color:var(--soft);width:36px;height:32px;opacity:0}
+.msg:hover button,.msg button:focus-visible{opacity:1}
+.msg button svg{width:17px;height:17px}
+@media(hover:none){.msg button,#chats .more{opacity:1}}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.msg .files{margin-bottom:6px;justify-content:flex-end}
+.file{display:flex;align-items:center;gap:8px;max-width:240px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-size:15px}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file button{width:28px;height:28px;margin-right:-8px;display:grid;place-items:center;border-radius:8px}
+.file svg.i{width:16px;height:16px}
+.note{display:flex;gap:14px;align-items:flex-start;color:var(--soft);max-width:60ch}
+.note svg{width:28px;height:28px;flex:none}
+
+h1{font-size:clamp(26px,3.4vw,32px);font-weight:500;letter-spacing:-.015em;line-height:1.2;text-align:center;margin-bottom:28px;text-wrap:balance}
+.box{position:relative;border-radius:28px;padding:1.5px;background:var(--pastel);box-shadow:0 6px 28px var(--glow)}
+.in{background:var(--box);border-radius:26.5px;padding:8px}
+.in .files{padding:4px 4px 8px}
+.line{display:flex;align-items:flex-end;gap:4px}
+textarea{flex:1;resize:none;border:0;outline:0;background:none;padding:8px 6px;line-height:24px;max-height:200px;height:40px;font-size:17px}
+textarea::placeholder{color:var(--soft);opacity:1}
+.in .icon{border-radius:50%}
+#send{background:var(--pastel);color:var(--night)}
+#send:disabled{background:var(--hover);color:var(--soft);cursor:default}
+.ideas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.ideas button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:22px;color:var(--soft)}
+.ideas button:hover{background:var(--hover);color:var(--ink)}
+.ideas i{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:var(--night)}
+.ideas svg.i{width:16px;height:16px}
+#hint{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 12px}
+/* empty page: everything sits in the middle, as one group */
+.empty #log{display:none}
+.empty #dock{margin-block:auto;padding-bottom:9vh}
+main:not(.empty) h1,main:not(.empty) .ideas{display:none}
+
+/* menus, search, undo */
+.menu{position:fixed;z-index:20;width:200px;padding:6px;background:var(--box);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #00000026}
+.menu p{padding:8px 10px;color:var(--soft);font-size:15px;line-height:1.45}
+#models{width:min(290px,100vw - 24px)}
+#models strong{display:block;color:var(--ink);font-weight:600;font-size:16px}
+.del{color:var(--del)}
+dialog{width:min(620px,100vw - 32px);max-height:min(460px,80vh);margin-top:14vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--box);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0006}
+.find{display:flex;align-items:center;padding:8px 8px 8px 18px;border-bottom:1px solid var(--line)}
+.find input{flex:1;height:44px;border:0;outline:0;background:none;font-size:17px}
+#hits{overflow-y:auto;padding:8px}
+#hits .row{display:block;padding-block:8px;text-overflow:ellipsis}
+#hits small{display:block;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;left:50%;bottom:120px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:14px;padding:6px 8px 6px 18px;border-radius:14px;background:var(--ink);color:var(--bg);white-space:nowrap}
+#toast button{min-height:36px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:760px){
+  #side{position:fixed;z-index:10;inset:0 auto 0 0;width:min(300px,84vw);translate:-100% 0;visibility:hidden;transition:translate .2s,visibility .2s}
+  .drawer #side{translate:0 0;visibility:visible}
+  .drawer #scrim{display:block;position:fixed;inset:0;z-index:9;background:#0006}
+  #menuBtn{display:grid}
+  .row,#chats .open,.icon{min-height:44px}
+  .icon{width:44px}
+  textarea{margin-bottom:2px}
+  .empty #dock{margin-bottom:0;padding-bottom:0;flex:1;display:flex;flex-direction:column}
+  .empty h1{margin-block:auto}
+  .empty .ideas{order:-1;margin:0 auto 16px}
+  .empty h1{order:-2}
+}
+@media(prefers-reduced-motion:reduce){#side{transition:none}}
+</style>
+</head>
+<body>
+<script>
+// before anything is drawn: the saved theme, else the viewer's, else the device's
+{
+  let m = '';
+  try { m = JSON.parse(localStorage.getItem('ave-chat-v1') || '{}').mode || ''; } catch {}
+  m ||= document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  document.body.dataset.mode = m;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-t"><stop offset=".273" stop-color="#a2ccf2"/><stop offset=".355" stop-color="#a6caee"/><stop offset=".395" stop-color="#aac9e9"/><stop offset=".436" stop-color="#b0c7e3"/><stop offset=".477" stop-color="#b8c4da"/><stop offset=".518" stop-color="#c2c1cf"/><stop offset=".564" stop-color="#ccbec5"/><stop offset=".605" stop-color="#d4bbbc"/><stop offset=".645" stop-color="#dab8b8"/><stop offset=".705" stop-color="#e1b4b4"/><stop offset=".850" stop-color="#e6b2b1"/></linearGradient>
+    <linearGradient id="lg-b"><stop offset=".227" stop-color="#c9aff0"/><stop offset=".355" stop-color="#c4b4e3"/><stop offset=".395" stop-color="#c1b8da"/><stop offset=".436" stop-color="#bdbccf"/><stop offset=".477" stop-color="#b8c2c4"/><stop offset=".518" stop-color="#b3c7ba"/><stop offset=".564" stop-color="#b0cbb1"/><stop offset=".605" stop-color="#adcfab"/><stop offset=".645" stop-color="#abd1a6"/><stop offset=".727" stop-color="#a9d3a2"/><stop offset=".850" stop-color="#a9d4a0"/></linearGradient>
+    <linearGradient id="lg-v" x2="0" y2="1"><stop offset=".182" stop-color="#fff" stop-opacity="0"/><stop offset=".268" stop-color="#fff" stop-opacity="0.04"/><stop offset=".309" stop-color="#fff" stop-opacity="0.08"/><stop offset=".350" stop-color="#fff" stop-opacity="0.15"/><stop offset=".395" stop-color="#fff" stop-opacity="0.26"/><stop offset=".436" stop-color="#fff" stop-opacity="0.38"/><stop offset=".477" stop-color="#fff" stop-opacity="0.54"/><stop offset=".518" stop-color="#fff" stop-opacity="0.69"/><stop offset=".559" stop-color="#fff" stop-opacity="0.8"/><stop offset=".600" stop-color="#fff" stop-opacity="0.9"/><stop offset=".682" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="lg-m"><path fill="url(#lg-v)" d="M0 0h220v220H0z"/></mask>
+    <clipPath id="lg-c"><path clip-rule="evenodd" d="M43.6 26.4h75.4a19.6 19.6 0 0 1 19.6 19.6v75.4a19.6 19.6 0 0 1-19.6 19.6h-75.4a19.6 19.6 0 0 1-19.6-19.6v-75.4a19.6 19.6 0 0 1 19.6-19.6zM101.0 78.4h75.4a19.6 19.6 0 0 1 19.6 19.6v75.4a19.6 19.6 0 0 1-19.6 19.6h-75.4a19.6 19.6 0 0 1-19.6-19.6v-75.4a19.6 19.6 0 0 1 19.6-19.6z"/></clipPath>
+  </defs>
+  <symbol id="mark" viewBox="20 20 180 180"><g clip-path="url(#lg-c)"><path fill="url(#lg-t)" d="M0 0h220v220H0z"/><path fill="url(#lg-b)" mask="url(#lg-m)" d="M0 0h220v220H0z"/></g></symbol>
+  <symbol id="panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9.500 4v16"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M12 4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-4M18.400 3.600a1.900 1.900 0 0 1 2.700 2.700L13 14.400l-3.500.800.800-3.500z"/></symbol>
+  <symbol id="look" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v7a2 2 0 0 1-2 2h-3.500v-6h-5v6H6a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path stroke-width="2.600" d="M5 12h.010M12 12h.010M19 12h.010"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 7"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM8 13h7M8 17h5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.600.500-.500 1.500-.500 1.500H9s.100-1-.500-1.500z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="list-i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.010M4 12h.010M4 18h.010"/></symbol>
+</svg>
+
+<aside id="side" aria-label="Chats">
+  <div class="head">
+    <a class="icon" href="index.html" aria-label="Ave AI homepage"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg></a>
+    <button class="icon" id="fold" aria-label="Close sidebar"><svg class="i"><use href="#panel"/></svg></button>
+  </div>
+  <button class="row" id="new" title="New chat"><svg class="i"><use href="#pen"/></svg><span>New chat</span></button>
+  <button class="row" id="search" title="Search chats"><svg class="i"><use href="#look"/></svg><span>Search chats</span></button>
+  <div id="list"><h2>Chats</h2><ul id="chats"></ul></div>
+  <div class="foot">
+    <a class="row" href="index.html" title="About Ave AI"><svg class="i"><use href="#home"/></svg><span>About Ave AI</span></a>
+    <a class="row" href="https://huggingface.co/aveai" title="Hugging Face"><svg class="i"><use href="#out"/></svg><span>Hugging Face</span></a>
+  </div>
+</aside>
+<div id="scrim"></div>
+
+<main id="main" class="empty">
+  <div class="bar">
+    <button class="icon" id="menuBtn" aria-label="Open sidebar"><svg class="i"><use href="#panel"/></svg></button>
+    <button class="pick" id="pick" aria-expanded="false" aria-controls="models">Ave Chat <svg class="i"><use href="#down"/></svg></button>
+    <button class="icon" id="theme"><svg class="i"><use href="#moon"/></svg></button>
+  </div>
+  <div id="log" tabindex="-1"><div class="col" id="msgs"></div></div>
+  <div id="dock">
+    <h1 class="col">What are you working on?</h1>
+    <form class="col" id="form">
+      <div class="box"><div class="in">
+        <div class="files" id="files" hidden></div>
+        <div class="line">
+          <button type="button" class="icon" id="add" aria-label="Add files"><svg class="i"><use href="#plus"/></svg></button>
+          <input type="file" id="pickFile" multiple hidden>
+          <textarea id="draft" rows="1" placeholder="Write a message" aria-label="Message"></textarea>
+          <button class="icon" id="send" aria-label="Send" disabled><svg class="i"><use href="#up"/></svg></button>
+        </div>
+      </div></div>
+    </form>
+    <div class="col ideas" id="ideas"></div>
+    <p class="col" id="hint">No AI is connected yet, so messages won’t get a reply.</p>
+  </div>
+</main>
+
+<div class="menu" id="models" hidden>
+  <p><strong>No models yet</strong>Ave AI hasn’t released a model. When there is one, you’ll be able to pick it here.</p>
+  <a class="row" href="https://huggingface.co/aveai"><svg class="i"><use href="#out"/></svg><span>Follow on Hugging Face</span></a>
+</div>
+<div class="menu" id="chatMenu" hidden>
+  <button class="row" id="rename"><svg class="i"><use href="#pen"/></svg><span>Rename</span></button>
+  <button class="row del" id="remove"><svg class="i"><use href="#bin"/></svg><span>Delete</span></button>
+</div>
+<dialog id="finder" aria-label="Search chats">
+  <div class="find"><input id="query" type="text" placeholder="Search chats" aria-label="Search chats" autocomplete="off"><button class="icon" id="closeFind" aria-label="Close search"><svg class="i"><use href="#x"/></svg></button></div>
+  <div id="hits"></div>
+</dialog>
+<div id="toast" role="status" hidden><span id="toastText"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id), root = document.documentElement;
+  const KEY = 'ave-chat-v1';
+  const icon = name => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + name); s.append(u); return s;
+  };
+  const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+
+  // Everything is kept in this browser only.
+  let state = { chats: [], mode: '', mini: false, draft: '' }, saved = true;
+  try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); saved = true; } catch { saved = false; } };
+  let current = null, files = [], renaming = null, target = null, undoTimer = 0;
+  const chat = id => state.chats.find(c => c.id === id);
+  const small = () => matchMedia('(max-width:760px)').matches;
+
+  // ---- To connect a model later, return its reply here as a string. ----
+  // Until then this returns null and the page says that no AI is connected.
+  const getReply = async messages => null;
+
+  /* theme */
+  const isDark = () => {
+    const m = state.mode || root.dataset.theme;
+    return m ? m === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  };
+  const showTheme = () => {
+    document.body.dataset.mode = isDark() ? 'dark' : 'light';
+    const label = isDark() ? 'Switch to light theme' : 'Switch to dark theme';
+    $('theme').replaceChildren(icon(isDark() ? 'sun' : 'moon'));
+    $('theme').setAttribute('aria-label', label); $('theme').title = label;
+  };
+  $('theme').onclick = () => { state.mode = isDark() ? 'light' : 'dark'; save(); showTheme(); };
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', showTheme);
+  const themeWatch = new MutationObserver(showTheme);
+  themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* sidebar */
+  const showSide = () => {
+    document.body.classList.toggle('mini', state.mini && !small());
+    $('fold').setAttribute('aria-label', state.mini && !small() ? 'Open sidebar' : 'Close sidebar');
+  };
+  const drawer = open => { document.body.classList.toggle('drawer', open); };
+  $('fold').onclick = () => { if (small()) { drawer(false); $('menuBtn').focus(); } else { state.mini = !state.mini; save(); showSide(); } };
+  $('menuBtn').onclick = () => { drawer(true); $('fold').focus(); };
+  $('scrim').onclick = () => drawer(false);
+  addEventListener('resize', showSide);
+
+  const drawList = () => {
+    $('chats').replaceChildren(...state.chats.map(c => {
+      const li = el('li', c.id === current ? 'on' : '');
+      if (renaming === c.id) {
+        const input = el('input'); input.id = 'newName'; input.value = c.title; input.setAttribute('aria-label', 'Chat name');
+        let done = false;
+        const end = keep => { if (done) return; done = true; if (keep && input.value.trim()) c.title = input.value.trim(); renaming = null; save(); drawList(); };
+        input.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) end(true); if (e.key === 'Escape') end(false); };
+        input.onblur = () => end(true);
+        li.append(input); return li;
+      }
+      const open = el('button', 'open', c.title); open.title = c.title;
+      if (c.id === current) open.setAttribute('aria-current', 'true');
+      open.onclick = () => go(c.id);
+      const more = el('button', 'more', icon('dots')); more.setAttribute('aria-label', 'Options for ' + c.title);
+      more.onclick = e => { e.stopPropagation(); target = c.id; place($('chatMenu'), more); };
+      li.append(open, more); return li;
+    }));
+    if (!state.chats.length) $('chats').append(el('li', 'none', 'Your chats will show here.'));
+  };
+
+  /* conversation */
+  const fileChip = (name, remove) => {
+    const f = el('div', 'file', icon('doc'), el('span', '', name));
+    if (remove) { const b = el('button', '', icon('x')); b.type = 'button'; b.setAttribute('aria-label', 'Remove ' + name); b.onclick = remove; f.append(b); }
+    return f;
+  };
+  const drawChat = () => {
+    const c = chat(current);
+    $('main').classList.toggle('empty', !c);
+    document.title = c ? c.title + ' - Ave Chat' : 'Ave Chat';
+    if (!c) return $('msgs').replaceChildren();
+    const out = c.messages.map(m => {
+      if (m.role !== 'user') return el('div', 'text', m.text);
+      const box = el('div', 'msg');
+      if (m.files?.length) box.append(el('div', 'files', ...m.files.map(n => fileChip(n))));
+      if (m.text) {
+        const b = el('button', '', icon('copy')); b.setAttribute('aria-label', 'Copy message'); b.title = 'Copy';
+        b.onclick = async () => { try { await navigator.clipboard.writeText(m.text); b.replaceChildren(icon('ok')); setTimeout(() => b.replaceChildren(icon('copy')), 1400); } catch {} };
+        box.append(el('div', 'text', m.text), b);
+      }
+      return box;
+    });
+    if (c.messages.at(-1)?.role === 'user') {
+      const mark = icon('mark'); mark.removeAttribute('class');
+      out.push(el('div', 'note', mark, el('p', '', 'There’s no AI here yet, so this won’t get a reply. ' + (saved ? 'Your chat is saved in this browser.' : 'This browser isn’t letting the page save your chat.'))));
+    }
+    $('msgs').replaceChildren(...out);
+    $('log').scrollTop = $('log').scrollHeight;
+  };
+  const go = id => { current = id; drawer(false); drawList(); drawChat(); if (!small()) $('draft').focus(); };
+  $('new').onclick = () => go(null);
+
+  /* composer */
+  const fit = () => {
+    const t = $('draft'); t.style.height = '40px'; t.style.height = Math.min(200, t.scrollHeight) + 'px';
+    $('send').disabled = !t.value.trim() && !files.length;
+  };
+  const drawFiles = () => {
+    $('files').hidden = !files.length;
+    $('files').replaceChildren(...files.map((n, i) => fileChip(n, () => { files.splice(i, 1); drawFiles(); })));
+    fit();
+  };
+  const addFiles = list => { files.push(...[...list].map(f => f.name)); drawFiles(); $('draft').focus(); };
+  $('add').onclick = () => $('pickFile').click();
+  $('pickFile').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+  $('main').addEventListener('dragover', e => e.preventDefault());
+  $('main').addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  $('draft').oninput = () => { state.draft = $('draft').value; save(); fit(); };
+  $('draft').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } };
+  $('form').onsubmit = async e => {
+    e.preventDefault();
+    const text = $('draft').value.trim();
+    if (!text && !files.length) return;
+    let c = chat(current);
+    if (!c) { c = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: (text || files[0]).split('\n')[0].slice(0, 60), messages: [] }; current = c.id; }
+    c.messages.push({ role: 'user', text, files });
+    state.chats = [c, ...state.chats.filter(x => x !== c)];
+    files = []; $('draft').value = state.draft = ''; save();
+    drawFiles(); drawList(); drawChat();
+    const reply = await getReply(c.messages);
+    if (reply) { c.messages.push({ role: 'assistant', text: reply }); save(); if (current === c.id) drawChat(); }
+  };
+  const ideas = [
+    ['Help me write', 'pen', 'blue', 'Help me write '], ['Summarize text', 'list-i', 'lavender', 'Summarize this text: '],
+    ['Brainstorm', 'bulb', 'peach', 'Brainstorm ideas for '], ['Write code', 'code', 'green', 'Write code that ']];
+  $('ideas').append(...ideas.map(([label, pic, color, text]) => {
+    const tile = el('i', '', icon(pic)); tile.style.background = `var(--${color})`;
+    const b = el('button', '', tile, label); b.type = 'button';
+    b.onclick = () => { $('draft').value = state.draft = text; save(); fit(); $('draft').focus(); };
+    return b;
+  }));
+
+  /* menus */
+  let opener = null;
+  const closeMenus = () => { $('models').hidden = $('chatMenu').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); };
+  const place = (menu, by) => {
+    const was = menu.hidden || opener !== by; closeMenus(); if (!was) return;
+    opener = by; menu.hidden = false;
+    const r = by.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    menu.style.left = Math.max(12, Math.min(r.left, innerWidth - m.width - 12)) + 'px';
+    menu.style.top = (r.bottom + 4 + m.height > innerHeight ? r.top - m.height - 4 : r.bottom + 4) + 'px';
+    menu.querySelector('button,a').focus({ focusVisible: false });
+  };
+  $('pick').onclick = e => { e.stopPropagation(); place($('models'), $('pick')); $('pick').setAttribute('aria-expanded', String(!$('models').hidden)); };
+  document.addEventListener('click', e => { if (!e.target.closest('.menu')) closeMenus(); });
+  $('list').addEventListener('scroll', closeMenus);
+  $('rename').onclick = () => { renaming = target; closeMenus(); drawList(); $('newName')?.select(); };
+  $('remove').onclick = () => {
+    closeMenus();
+    const i = state.chats.findIndex(c => c.id === target); if (i < 0) return;
+    const [gone] = state.chats.splice(i, 1), wasOpen = current === gone.id;
+    if (wasOpen) current = null;
+    save(); drawList(); drawChat();
+    $('toastText').textContent = 'Chat deleted'; $('toast').hidden = false;
+    clearTimeout(undoTimer); undoTimer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+    $('undo').onclick = () => { state.chats.splice(i, 0, gone); if (wasOpen) current = gone.id; $('toast').hidden = true; save(); drawList(); drawChat(); };
+  };
+
+  /* search */
+  const find = () => {
+    const q = $('query').value.trim().toLowerCase();
+    const hits = state.chats.map(c => ({ c, line: q ? c.messages.map(m => m.text).find(t => t.toLowerCase().includes(q)) : '' }))
+      .filter(h => !q || h.line || h.c.title.toLowerCase().includes(q));
+    $('hits').replaceChildren(...hits.map(({ c, line }) => {
+      const b = el('button', 'row', c.title);
+      if (line && line !== c.title) { const at = Math.max(0, line.toLowerCase().indexOf(q) - 30); b.append(el('small', '', (at ? '…' : '') + line.slice(at, at + 120))); }
+      b.onclick = () => { $('finder').close(); go(c.id); };
+      return b;
+    }));
+    if (!hits.length) $('hits').append(el('p', 'none', q ? 'No chats match.' : 'You have no chats yet.'));
+  };
+  const openFind = () => { drawer(false); closeMenus(); $('query').value = ''; find(); if (!$('finder').open) $('finder').showModal(); $('query').focus(); };
+  $('search').onclick = openFind; $('query').oninput = find; $('closeFind').onclick = () => $('finder').close();
+  $('query').onkeydown = e => { if (e.key === 'Enter') $('hits').querySelector('button')?.click(); };
+  $('finder').onclick = e => { if (e.target === $('finder')) $('finder').close(); };
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openFind(); }
+    if (e.key === 'Escape') { if (!$('models').hidden || !$('chatMenu').hidden) { closeMenus(); opener?.focus(); } else drawer(false); }
+  });
+
+  $('draft').value = state.draft || '';
+  showTheme(); showSide(); drawList(); drawChat(); drawFiles();
+  if (!small()) $('draft').focus();
+}
+</script>
+</body>
+</html>
